@@ -54,9 +54,7 @@ def process_refund(event):
 
     # ========== BUG INJECTION POINT ==========
     # DELETE these 3 lines to create Incident #1
-    if metadata is None:
-        logger.error(f"Metadata is None for transaction {transaction_id}")
-        return response(500, {"error": "Transaction metadata not found"})
+    
     # ==========================================
 
     amount = metadata.get("amount", 0)
